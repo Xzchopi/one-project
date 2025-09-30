@@ -1,0 +1,57 @@
+                padding: 15px 0;
+            }
+            #pic {
+                top: 15vh;
+                max-height: 60vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <img id="bg" src="/s/ston.png" alt="">
+    <img id="pic" src="/s/ston.png" alt="">
+    <button id="btn">🔊 ЗАГЛУШИТЬ</button>
+    <audio id="sound" src="/s/ston.mp3" loop></audio>
+    <script>
+        const sound = document.getElementById('sound');
+        const btn = document.getElementById('btn');
+        const pic = document.getElementById('pic');
+        
+        sound.volume = 1.0;
+        
+        function handleInteraction(e) {
+            if (sound.paused) {
+                sound.play().catch(e => {});
+                setTimeout(() => {
+                    btn.classList.add('visible');
+                    btn.style.pointerEvents = 'auto';
+                }, 3000);
+            }
+        }
+        
+        function handleBtnClick(e) {
+            e.stopPropagation();
+            window.open('https://t.me/sndtag', '_blank');
+        }
+        
+        function startPress() {
+            pic.style.transform = 'scale(0.94)';
+        }
+        
+        function endPress() {
+            pic.style.transform = 'scale(1)';
+        }
+        document.addEventListener('mousedown', startPress);
+        document.addEventListener('mouseup', endPress);
+        document.addEventListener('mouseleave', endPress);
+        document.addEventListener('touchstart', startPress, {passive: true});
+        document.addEventListener('touchend', endPress, {passive: true});
+        document.addEventListener('touchcancel', endPress, {passive: true});
+        
+        document.addEventListener('click', handleInteraction);
+        document.addEventListener('touchend', handleInteraction);
+        btn.addEventListener('click', handleBtnClick);
+        btn.style.pointerEvents = 'none';
+    </script>
+</body>
+</html>
